@@ -1,10 +1,6 @@
 
 ## **README.md — Week 7**
 
-&#x20;Copy
-
-Copy the complete text below and save it as `README.md`.
-
 \# Week 7: Next Token Prediction Using DistilGPT-2\
 \
 \## Aim\
