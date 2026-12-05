@@ -1,123 +1,93 @@
-# WEEK 5 – Transformer Layers Mathematical Calculation
+# WEEK 5 Mathematical Calculation of the 7 Transformer Layers
 
-## Aim
 
-To implement and understand the mathematical calculations involved in the seven major Transformer layers using Python and NumPy. The program takes the input sentence "Pranavi learns AI" and performs tokenization, embedding, positional embedding, self-attention, residual connection, feed-forward network, and normalization.
+## Project Overview
+This project demonstrates how a Transformer processes a sentence through seven stages using Python and NumPy in Google Colab.
+
+**Input Sentence:** `Students play cricket`
+
+## Objectives
+- Understand the seven Transformer layers.
+- Perform mathematical calculations at each stage.
+- Implement attention, residual connections, FFN, and normalization using Python.
+- Display the numerical output of each layer.
+
+## Seven Layers Implemented
+
+1. **Tokenization:** Converts words into token IDs.
+2. **Embedding:** Converts token IDs into numerical vectors.
+3. **Positional Embedding:** Adds position information to token embeddings.
+4. **Attention:** Calculates attention scores, softmax weights, and contextualized vectors.
+5. **Residual Connection:** Adds the original input to the attention output.
+6. **Feed-Forward Network (FFN):** Applies linear transformations and ReLU activation.
+7. **Normalization:** Normalizes each token's feature values using Layer Normalization.
 
 ## Technologies Used
-
 - Python
 - NumPy
-- Transformer Architecture
-- Tokenization
-- Word Embedding
-- Positional Embedding
-- Self Attention Mechanism
-- Residual Connection
-- Feed Forward Network
-- Layer Normalization
-
-## Tools Used
-
-- Python
 - Google Colab
-- Visual Studio Code
-- Jupyter Notebook
 
-## Folder Structure
-
+## Input Example
 ```text
-WEEK5/
-├── Transformer_Layers_Calculation.ipynb
-└── README.md
+Students play cricket
 ```
 
-## Installation Steps
+Illustrative token IDs:
 
-1. Install Python on your system.
+| Token | ID |
+|---|---:|
+| Students | 110 |
+| play | 220 |
+| cricket | 330 |
 
-2. Open the WEEK5 folder in VS Code or Google Colab.
+## Mathematical Formulas
 
-3. Install the required NumPy library:
-
-```bash
-pip install numpy
+**Positional Embedding**
+```text
+X = E + P
 ```
 
-4. Import NumPy into the Python program.
+**Attention**
+```text
+S = QKᵀ / √dk
+A = Softmax(S)
+Z = AV
+```
 
-## Execution Steps
+**Residual Connection**
+```text
+R = X + Z
+```
 
-1. Open the `Transformer_Layers_Calculation.ipynb` file in Google Colab.
-2. Install and import the NumPy library.
-3. Define the input sentence: "Pranavi learns AI".
-4. **Step 1 – Tokenization:** Split the input sentence into individual tokens and assign token IDs.
-5. **Step 2 – Embedding:** Convert the tokens into numerical embedding vectors.
-6. **Step 3 – Positional Embedding:** Add positional information to the embedding vectors.
-7. **Step 4 – Attention:** Calculate Query, Key, and Value matrices, similarity scores, Softmax attention weights, and attention output.
-8. **Step 5 – Residual Connection:** Add the original input matrix to the attention output.
-9. **Step 6 – Feed Forward Network (FFN):** Apply weight matrices and activation function to process the residual output.
-10. **Step 7 – Normalization:** Apply Layer Normalization using mean, variance, and epsilon value (0.1).
-11. Display the final normalized output.
-12. Run all the cells in Google Colab to complete the execution.
+**Feed-Forward Network**
+```text
+FFN(x) = ReLU(xW1 + b1)W2 + b2
+```
+
+**Layer Normalization**
+```text
+LN(x) = (x - mean) / √(variance + epsilon)
+```
+
+## How to Run
+1. Open [Google Colab](https://colab.research.google.com/).
+2. Create a new notebook.
+3. Copy the Python implementation into a code cell.
+4. Click the Run button.
+5. Observe the output for all seven layers.
 
 ## Expected Output
+The program prints:
+- Token IDs
+- Embedding and positional embedding matrices
+- Attention score matrix and attention weights
+- Attention output
+- Residual connection output
+- FFN output
+- Normalized vectors
 
-The program displays the mathematical calculations and output matrices for all seven Transformer layers.
+## Important Note
+This is an educational demonstration using manually selected vectors and simplified weight matrices. It does not represent the actual output of a pretrained Transformer model.
 
-**Example:**
-
-Input:
-
-```text
-Input Sentence:
-Pranavi learns AI
-```
-
-Output:
-
-```text
-STEP 1: Tokenization
-Tokens: ['Pranavi', 'learns', 'AI']
-Token IDs: [1, 2, 3]
-
-STEP 2: Embedding
-Embedding Matrix:
-[[1 0]
- [0 1]
- [1 1]]
-
-STEP 3: Positional Embedding
-Positional Embedding Matrix:
-[[0 0]
- [1 0]
- [0 1]]
-
-Combined Embedding Matrix:
-[[1 0]
- [1 1]
- [1 2]]
-
-STEP 4: Attention
-Query, Key and Value Matrices
-Similarity Scores
-Softmax Attention Weights
-Attention Output
-
-STEP 5: Residual Connection
-Residual Output Matrix
-
-STEP 6: Feed Forward Network
-FFN Output Matrix
-Final FFN Residual Output
-
-STEP 7: Normalization
-Mean
-Variance
-Normalized Output Matrix
-```
-
-## Result
-
-Successfully implemented the mathematical calculations of seven Transformer layers using Python and NumPy. The input sentence "Pranavi learns AI" was processed through tokenization, embedding, positional embedding, self-attention, residual connection, feed-forward network, and layer normalization. The final normalized output was obtained successfully.
-
+## Conclusion
+This project provides a step-by-step mathematical understanding of how text representations are transformed through seven important stages of a simplified Transformer architecture.
